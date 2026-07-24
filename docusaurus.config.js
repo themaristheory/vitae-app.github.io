@@ -63,6 +63,10 @@ const config = {
         },
         items: [
           {
+            type: 'custom-localeLegalDropdown',
+            position: 'left',
+          },
+          {
             type: 'docSidebar',
             sidebarId: 'guideSidebar',
             position: 'left',
@@ -70,11 +74,7 @@ const config = {
           },
           {
             href: 'https://vitaeapp.userjot.com/?cursor=1&order=top&limit=10',
-            label: 'Support',
-            position: 'left',
-          },
-          {
-            type: 'custom-localeLegalDropdown',
+            label: 'Roadmap',
             position: 'right',
           },
           {
@@ -85,17 +85,6 @@ const config = {
       },
       footer: {
         style: 'light',
-        links: [
-          {
-            title: 'Contact',
-            items: [
-              {
-                label: 'mrbt.software@gmail.com',
-                href: 'mailto:mrbt.software@gmail.com',
-              },
-            ],
-          },
-        ],
         copyright: `© ${new Date().getFullYear()} Vitae. Your health, your data, your story.`,
       },
       prism: {

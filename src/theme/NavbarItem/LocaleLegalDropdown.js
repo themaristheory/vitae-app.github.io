@@ -1,29 +1,31 @@
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 
+// `to` links are locale-aware: each locale build carries its own baseUrl,
+// so /pages/privacy resolves to /de/pages/privacy in the German build, etc.
 const legalLinks = {
   en: {
     label: 'Legal',
     items: [
-      {label: 'Privacy Policy', href: 'https://vitae.mrbt-software.com/privacy.html'},
-      {label: 'Legal Notice', href: 'https://vitae.mrbt-software.com/legal.html'},
-      {label: 'Licenses', href: 'https://vitae.mrbt-software.com/licenses.html'},
+      {label: 'Privacy Policy', to: '/pages/privacy'},
+      {label: 'Legal Notice', to: '/pages/legal'},
+      {label: 'Licenses', to: '/pages/licenses'},
     ],
   },
   'pt-BR': {
     label: 'Informações legais',
     items: [
-      {label: 'Política de Privacidade', href: 'https://vitae.mrbt-software.com/pt-br/privacy.html'},
-      {label: 'Aviso Legal', href: 'https://vitae.mrbt-software.com/pt-br/legal.html'},
-      {label: 'Licenças', href: 'https://vitae.mrbt-software.com/pt-br/licenses.html'},
+      {label: 'Política de Privacidade', to: '/pages/privacy'},
+      {label: 'Aviso Legal', to: '/pages/legal'},
+      {label: 'Licenças', to: '/pages/licenses'},
     ],
   },
   de: {
     label: 'Rechtliches',
     items: [
-      {label: 'Datenschutz', href: 'https://vitae.mrbt-software.com/de/privacy.html'},
-      {label: 'Impressum', href: 'https://vitae.mrbt-software.com/de/legal.html'},
-      {label: 'Lizenzen', href: 'https://vitae.mrbt-software.com/de/licenses.html'},
+      {label: 'Datenschutz', to: '/pages/privacy'},
+      {label: 'Impressum', to: '/pages/legal'},
+      {label: 'Lizenzen', to: '/pages/licenses'},
     ],
   },
 };
@@ -37,7 +39,7 @@ export default function LocaleLegalDropdown({mobile, ...props}) {
       {...props}
       mobile={mobile}
       label={links.label}
-      items={links.items.map((item) => ({...item, target: '_self'}))}
+      items={links.items}
     />
   );
 }
